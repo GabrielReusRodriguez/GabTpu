@@ -1,0 +1,15 @@
+# Python
+.venv
+
+# Temp
+libs
+
+# Output
+output
+
+# Programa de Testing
+ ./test/modelos
+
+# Compilacion
+
+./compilation/build.sh
