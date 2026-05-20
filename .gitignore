@@ -1,15 +1,17 @@
 # Python
 .venv
+__pycache__/
+*.pyc
+
 
 # Temp
-libs
+libs/
 
 # Output
-output
+output/
 
 # Programa de Testing
- ./test/modelos
+ test/modelos/
 
 # Compilacion
-
 ./compilation/build.sh
