@@ -11,7 +11,8 @@ libs/
 output/
 
 # Programa de Testing
- test/modelos/
+test/modelos/
+test/imgs/
 
 # Compilacion
-./compilation/build.sh
+compilation/build.sh
