@@ -3,6 +3,8 @@ import numpy as np
 from PIL import Image
 # Cambiamos la importación al ecosistema completo de TensorFlow
 import tensorflow as tf
+from ai_edge_litert.interpreter import Interpreter
+
 
 # 1. Rutas de los archivos (ajustadas a tu carpeta 'test')
 MODEL_PATH = "modelos/mobilenet_v2_1.0_224_quant_edgetpu.tflite"
@@ -28,7 +30,8 @@ try:
     )
     
     # 4. Inicializar el Intérprete de TensorFlow Lite pasándole el delegado
-    interpreter = tf.lite.Interpreter(
+    #    interpreter = tf.lite.Interpreter( # tf.ñlite.Interpreter está DEPRECATED
+    interpreter = Interpreter(
         model_path=MODEL_PATH,
         experimental_delegates=[edge_tpu_delegate]
     )
