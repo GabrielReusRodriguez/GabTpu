@@ -1,3 +1,4 @@
+import sys
 import time
 import numpy as np
 from PIL import Image
@@ -9,7 +10,18 @@ from ai_edge_litert.interpreter import Interpreter
 # 1. Rutas de los archivos (ajustadas a tu carpeta 'test')
 MODEL_PATH = "modelos/mobilenet_v2_1.0_224_quant_edgetpu.tflite"
 LABEL_PATH = "modelos/imagenet_labels.txt"
-IMAGE_PATH = "imgs/ave.jpg"
+#IMAGE_PATH = "imgs/ave.jpg"
+#IMAGE_PATH = "imgs/pelota.jpg"
+IMAGE_PATH = "imgs/pelota_golf.jpg"
+
+
+# Obtengo el primer parámetro que será la imagen y le doy valor.
+
+if len(sys.argv) < 2:
+    img_path = IMAGE_PATH
+else:
+    img_path = sys.argv[1]
+
 
 # 2. Cargar las etiquetas de texto de ImageNet
 try:
@@ -54,7 +66,7 @@ output_details = interpreter.get_output_details()
 # 5. Preprocesar la imagen (MobileNet V2 requiere 224x224 píxeles en formato UINT8)
 try:
     input_shape = input_details[0]['shape']  # [1, 224, 224, 3]
-    img = Image.open(IMAGE_PATH).resize((input_shape[2], input_shape[1]))
+    img = Image.open(img_path).resize((input_shape[2], input_shape[1]))
     input_data = np.expand_dims(img, axis=0).astype(np.uint8)
 except FileNotFoundError:
     print(f"Error: No se encontró la imagen de prueba en '{IMAGE_PATH}'.")
