@@ -1,0 +1,20 @@
+{
+    "name": "GabTpu - Google Coral TPU",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "runArgs": [
+        "--device=/dev/bus/usb:/dev/bus/usb"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": ["ms-python.python"],
+            "settings": {
+                "python.defaultInterpreterPath": "/opt/venv/bin/python"
+            }
+        }
+    },
+    "postCreateCommand": "pip install -r test/t1/requirements.txt -r test/t2/requirements.txt",
+    "remoteUser": "root"
+}
