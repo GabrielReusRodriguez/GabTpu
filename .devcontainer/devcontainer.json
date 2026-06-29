@@ -5,8 +5,10 @@
         "context": ".."
     },
     "runArgs": [
-        "--device=/dev/bus/usb:/dev/bus/usb"
-    ],
+        "--privileged",
+        "-v",
+        "/dev/bus/usb:/dev/bus/usb"
+    ],   
     "customizations": {
         "vscode": {
             "extensions": ["ms-python.python"],
@@ -15,6 +17,5 @@
             }
         }
     },
-    "postCreateCommand": "pip install -r test/t1/requirements.txt -r test/t2/requirements.txt",
     "remoteUser": "root"
 }

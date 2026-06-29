@@ -2,9 +2,7 @@ import sys
 import time
 import numpy as np
 from PIL import Image
-# Cambiamos la importación al ecosistema completo de TensorFlow
-import tensorflow as tf
-from ai_edge_litert.interpreter import Interpreter
+from ai_edge_litert.interpreter import Interpreter, load_delegate
 
 
 # 1. Rutas de los archivos (ajustadas a tu carpeta 'test')
@@ -34,9 +32,7 @@ except FileNotFoundError:
 print("Cargando modelo en la Google Coral TPU a través de TensorFlow...")
 
 try:
-    # 3. Forzar la carga del delegado usando la API experimental de TensorFlow.
-    # Pasamos un diccionario de configuración vacío '{}' para forzar la inicialización limpia del driver.
-    edge_tpu_delegate = tf.lite.experimental.load_delegate(
+    edge_tpu_delegate = load_delegate(
         '/usr/lib/x86_64-linux-gnu/libedgetpu.so.1',
         options={}
     )
