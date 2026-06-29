@@ -11,8 +11,15 @@ libs/
 output/
 
 # Programa de Testing
-test/modelos/
-test/imgs/
+models/
+modelos/
+data/
+imgs/
+
 
 # Compilacion
 compilation/build.sh
+
+# Frigate 
+config/
+storage/

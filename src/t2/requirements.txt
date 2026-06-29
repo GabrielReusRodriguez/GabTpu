@@ -1,0 +1,5 @@
+tensorflow
+numpy
+pillow
+ai_edge_litert
+pycoral
