@@ -1,2 +1,2 @@
-# Tokenizacion t1
-Este proyecto es un ejemplo de como Tokenizar texto con las funciones que ofrece Tensorflow.
+# 3. Sequences OOV
+Se secuencia las frases pero se añade un  OOV <Out Of Vocabulary> para cada palrba fuera del diccionario.
