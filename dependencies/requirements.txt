@@ -1,4 +1,10 @@
-tensorflow==2.19.1
+tensorflow
+tensorflow-datasets
 numpy
 ai_edge_litert
 pycoral
+scikit-learn
+
+# librerias auxiliares
+pillow
+beautifulsoup4

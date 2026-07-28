@@ -1,0 +1,6 @@
+tensorflow
+numpy
+ai_edge_litert
+pycoral
+tensorflow-datasets
+tensorflow==2.19.1
